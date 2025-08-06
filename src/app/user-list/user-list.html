@@ -1,0 +1,36 @@
+<section class="list-section">
+  <h2>
+    User List
+    <button class="add-button" (click)="goToAddForm()" title="Add User" aria-label="Add User">+</button>
+  </h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+      <tr>
+        <th>Name</th>
+        <th>DOB</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let user of userService.getUsers(); let i = index">
+        <td>{{ user.name }}</td>
+        <td>{{ user.dob | date:'yyyy, MM-dd' }}</td>
+        <td>{{ user.dob | age }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+<td>
+  <button (click)="editUser(i)" class="btn edit-btn" [attr.aria-label]="'Edit user ' + user.name">Edit</button>
+  <button (click)="removeUser(i)" class="btn remove-btn" [attr.aria-label]="'Remove user ' + user.name">Remove</button>
+
+</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

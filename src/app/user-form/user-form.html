@@ -1,0 +1,32 @@
+<section class="form-section">
+  <h2>User Form</h2>
+
+  <form (ngSubmit)="onSubmit()" #form="ngForm" class="user-form">
+    <div class="form-row">
+      <label for="name">Name:</label>
+      <input id="name" type="text" [(ngModel)]="user.name" name="name" required />
+    </div>
+
+    <div class="form-row">
+      <label for="dob">Date of Birth:</label>
+      <input id="dob" type="date" [(ngModel)]="user.dob" name="dob" [max]="today" required />
+    </div>
+
+    <div class="form-row">
+      <label for="email">Email:</label>
+      <input id="email" type="email" [(ngModel)]="user.email" name="email" required pattern=".+@.+" title="Email must contain @" />
+    </div>
+
+    <div class="form-row">
+      <label for="phone">Phone:</label>
+      <input id="phone" type="text" [(ngModel)]="user.phone" name="phone" required pattern="^[0-9]+$" title="Phone must contain digits only" />
+    </div>
+
+    <button type="submit" [disabled]="form.invalid" class="submit-btn">
+      {{ isEditing ? 'Update' : 'Submit' }}
+    </button>
+  </form>
+
+  <!-- ✅ زر الرجوع -->
+  <button (click)="goBack()" class="back-btn">Back</button>
+</section>

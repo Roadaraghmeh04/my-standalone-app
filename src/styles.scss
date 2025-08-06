@@ -1,1 +1,241 @@
-/* You can add global styles to this file, and also import other style files */
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+.app-container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  background-color: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #0056b3;
+}
+
+.app-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.app-header p {
+  font-size: 1.2rem;
+  color: #3a3a3a;
+  margin-top: 8px;
+}
+.app-container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  background-color: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* --- Form Section --- */
+.form-section {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2 {
+  margin-bottom: 24px;
+  font-weight: 700;
+  color: #0056b3;
+  font-size: 1.8rem;
+}
+
+.user-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 18px 28px;
+  align-items: center;
+}
+
+.user-form label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #444;
+}
+
+.user-form input {
+  padding: 10px 14px;
+  border: 1.8px solid #d0d7df;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.25s ease;
+}
+
+.user-form input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 7px #007bff66;
+}
+
+.submit-btn {
+  grid-column: 2 / 3;
+  margin-top: 12px;
+  padding: 14px 26px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.submit-btn:disabled {
+  background-color: #a1c2f7;
+  cursor: not-allowed;
+}
+
+/* --- List Section --- */
+.list-section {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.list-section h2 {
+  margin-bottom: 24px;
+  font-weight: 700;
+  color: #0056b3;
+  font-size: 1.8rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  background-color: #fafafa;
+}
+
+thead {
+  background-color: #007bff;
+  color: white;
+}
+
+thead th {
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: left;
+}
+
+tbody tr {
+  border-bottom: 1px solid #ddd;
+  transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: #e6f0ff;
+}
+
+tbody td {
+  padding: 14px 20px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* أزرار تعديل وحذف */
+.btn {
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-right: 8px;
+}
+
+.edit-btn {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #117a8b;
+}
+
+.remove-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.remove-btn:hover {
+  background-color: #a71d2a;
+}
+
+/* استجابة الشاشة */
+@media (max-width: 700px) {
+  .user-form {
+    grid-template-columns: 1fr;
+  }
+
+  .submit-btn {
+    grid-column: 1 / 2;
+    width: 100%;
+  }
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

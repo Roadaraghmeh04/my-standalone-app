@@ -1,0 +1,43 @@
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* المسافة بين الليبل والإنبوت - خففها لتقريبهم */
+  margin-bottom: 14px; /* مسافة أسفل كل صف */
+}
+
+.form-row label {
+  width: 120px; /* عرض ثابت للّايبل عشان كل الحقول تصطف مرتب */
+  font-weight: 600;
+  color: #444;
+}
+
+.form-row input {
+  flex: 1; /* الحقل ياخذ باقي المساحة */
+  padding: 8px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* بالنسبة للحقول التي ليست داخل form-row (مثلاً email و phone في كودك) */
+label[for="email"],
+label[for="phone"] {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 8px; /* المسافة بين الليبل والإنبوت */
+  width: 120px;
+  font-weight: 600;
+  color: #444;
+  vertical-align: middle;
+}
+
+input#email,
+input#phone {
+  padding: 8px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  vertical-align: middle;
+  width: calc(100% - 140px); /* تقريباً نفس طول الحقول داخل form-row */
+  margin-bottom: 14px;
+}
